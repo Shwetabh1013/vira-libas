@@ -13,7 +13,7 @@
 const HEADERS = {
   B2B: ["Timestamp", "Name", "Business", "City", "State", "WhatsApp", "Quantity", "Category",
         "UTM Source", "UTM Campaign", "Status", "Notes"],
-  D2C: ["Timestamp", "Name", "City", "WhatsApp", "Design", "Size",
+  D2C: ["Timestamp", "Name", "City", "Pincode", "WhatsApp", "Design", "Size",
         "UTM Source", "UTM Campaign", "Status", "Notes"]
 };
 const STATUSES = ["New Lead", "Catalogue Sent", "Follow-Up", "Converted"];
@@ -25,7 +25,7 @@ function doPost(e) {
   const row = type === "B2B"
     ? [new Date(), d.name, d.business, d.city, d.state, "'" + d.phone, d.qty, d.category,
        d.utm_source, d.utm_campaign, "New Lead", ""]
-    : [new Date(), d.name, d.city, "'" + d.phone, d.product, d.size,
+    : [new Date(), d.name, d.city, "'" + d.pincode, "'" + d.phone, d.product, d.size,
        d.utm_source, d.utm_campaign, "New Lead", ""];
   sheet.appendRow(row);
   return ContentService.createTextOutput("ok");

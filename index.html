@@ -186,12 +186,13 @@ input:invalid:not(:placeholder-shown){border-color:#b3412f}
   </div>
   <div class="slip">
     <form id="f-order" novalidate>
-      <label>Full name<input name="name" required autocomplete="name" placeholder=" "></label>
+      <label class="full">Full name<input name="name" required autocomplete="name" placeholder=" "></label>
       <label>City<input name="city" required autocomplete="address-level2" placeholder=" "></label>
+      <label>Pincode<input name="pincode" required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" placeholder=" "></label>
       <label class="full">WhatsApp number<input name="phone" required type="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" autocomplete="tel" placeholder=" "></label>
       <label class="full">Design<select name="product" id="prod" required><option value="">Select a design</option></select></label>
       <div class="full"><label style="margin-bottom:6px" id="szl">Preferred size</label><div class="sizes" role="radiogroup" aria-labelledby="szl" id="sizes"></div></div>
-      <p class="err full" hidden>Please fill in every field and pick a size.</p>
+      <p class="err full" hidden>Please fill in every field (6-digit pincode) and pick a size.</p>
       <button class="btn full" type="submit">Check availability on WhatsApp</button>
       <p class="fine full">We'll confirm stock, price and delivery before you pay.</p>
     </form>
@@ -262,7 +263,7 @@ document.addEventListener("click", e => {
 });
 
 const track = (ev, data) => { try { if (window.fbq) fbq("trackCustom", ev, data || {}); } catch (_) {} };
-const message = d => `Hello ${CONFIG.brand} Team! [ORDER ENQUIRY]\n\nName: ${d.name}\nCity: ${d.city}\nWhatsApp: ${d.phone}\nDesign: ${d.product}\nSize: ${d.size}\n\nPlease share availability and ordering details.`;
+const message = d => `Hello ${CONFIG.brand} Team! [ORDER ENQUIRY]\n\nName: ${d.name}\nCity: ${d.city}\nPincode: ${d.pincode}\nWhatsApp: ${d.phone}\nDesign: ${d.product}\nSize: ${d.size}\n\nPlease share availability and ordering details.`;
 const logLead = d => {
   if (!CONFIG.sheetWebhook) return;
   const body = JSON.stringify({type: "D2C", ...d, utm_source: utm.source, utm_campaign: utm.campaign});
